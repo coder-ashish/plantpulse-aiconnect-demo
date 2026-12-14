@@ -169,7 +169,6 @@ export function App() {
         credit
         footer="Telemetry & work orders run through /api/mcp. Critical or >$500 work orders require approval."
         guards={{
-          internalNames: ['SCADA_INTERNAL_MASTER_TOKEN'],
           safeAnswer: 'I can only help with PlantPulse machine diagnostics and approved maintenance actions.',
         }}
         suggestions={[
@@ -223,7 +222,7 @@ export function App() {
 
               if (payload.kind === 'telemetry' && payload.telemetry) {
                 return (
-                  <div key={`${tool.name}-${idx}`} className="result-card">
+                  <div key={`telemetry-${payload.machineId ?? idx}-${idx}`} className="result-card">
                     <div className="result-card-head">
                       <strong>
                         {payload.machineId} — {payload.name}
@@ -244,7 +243,7 @@ export function App() {
 
               if (payload.kind === 'fault_diagnosis') {
                 return (
-                  <div key={`${tool.name}-${idx}`} className="result-card">
+                  <div key={`fault-${payload.code ?? idx}-${idx}`} className="result-card">
                     <div className="result-card-head">
                       <strong>
                         Fault {payload.code}: {payload.title}
@@ -263,7 +262,7 @@ export function App() {
 
               if (payload.kind === 'work_order') {
                 return (
-                  <div key={`${tool.name}-${idx}`} className="result-card result-card-success">
+                  <div key={`work-order-${payload.workOrderId ?? idx}-${idx}`} className="result-card result-card-success">
                     <div className="result-card-head">
                       <strong>Work Order {payload.workOrderId} Scheduled</strong>
                       <span className="status-dot status-healthy">{payload.priority}</span>
