@@ -1,0 +1,27 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/mcp"
+  to = "/.netlify/functions/mcp"
+  status = 200
+
+[[redirects]]
+  from = "/mcp/server-card"
+  to = "/.netlify/functions/server-card"
+  status = 200
+
+[[redirects]]
+  from = "/.well-known/ai-catalog.json"
+  to = "/.netlify/functions/ai-catalog"
+  status = 200
+
+[[redirects]]
+  from = "/aiconnect/callback"
+  to = "/callback.html"
+  status = 200
